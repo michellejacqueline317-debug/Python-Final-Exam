@@ -5,7 +5,7 @@ from typing import Optional
 
 @dataclass
 class Loan:
-    """Representasi entitas Transaksi Peminjaman Buku."""
+    """Representation of a Book Loan transaction entity."""
 
     loan_id: str
     book_id: str
@@ -17,9 +17,9 @@ class Loan:
     status: str = "borrowed"
 
     def mark_returned(self) -> None:
-        """Menandai peminjaman sudah dikembalikan."""
+        """Mark the loan as returned."""
         if self.status == "returned":
-            raise ValueError(f"Peminjaman {self.loan_id} sudah dikembalikan sebelumnya.")
+            raise ValueError(f"Loan {self.loan_id} has already been returned.")
         self.status = "returned"
         self.returned_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 

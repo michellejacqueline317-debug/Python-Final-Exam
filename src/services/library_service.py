@@ -8,7 +8,7 @@ from src.models.member import Member
 
 
 class LibraryService:
-    """Service utama untuk mengelola logika bisnis perpustakaan dan persistensi JSON."""
+    """Main service for managing library business logic and JSON persistence."""
 
     def __init__(self, data_dir: str = "data") -> None:
         self.data_path = Path(data_dir)
@@ -22,7 +22,7 @@ class LibraryService:
         self._load_data()
 
     def _load_data(self) -> None:
-        """Memuat data dari file JSON jika tersedia."""
+        """Load data from JSON file if available."""
         if not self.db_file.exists():
             return
 
@@ -40,7 +40,7 @@ class LibraryService:
         }
 
     def _save_data(self) -> None:
-        """Menyimpan seluruh data ke file JSON."""
+        """Save all data to JSON file."""
         payload = {
             "books": [book.to_dict() for book in self.books.values()],
             "members": [member.to_dict() for member in self.members.values()],
@@ -49,10 +49,10 @@ class LibraryService:
         with self.db_file.open("w", encoding="utf-8") as file:
             json.dump(payload, file, indent=2, ensure_ascii=False)
 
-    # --- Manajemen Buku ---
+    # --- Book Management ---
     def add_book(self, book_id: str, title: str, author: str, stock: int) -> Book:
         if book_id in self.books:
-            raise ValueError(f"Buku dengan ID '{book_id}' sudah terdaftar.")
+            raise ValueError(f"Book with ID '{book_id}' is already registered.")
         book = Book(book_id=book_id, title=title, author=author, stock=stock)
         self.books[book_id] = book
         self._save_data()
@@ -69,10 +69,10 @@ class LibraryService:
             if kw in book.title.lower() or kw in book.author.lower()
         ]
 
-    # --- Manajemen Anggota ---
+    # --- Member Management ---
     def add_member(self, member_id: str, name: str, email: str) -> Member:
         if member_id in self.members:
-            raise ValueError(f"Anggota dengan ID '{member_id}' sudah terdaftar.")
+            raise ValueError(f"Member with ID '{member_id}' is already registered.")
         member = Member(member_id=member_id, name=name, email=email)
         self.members[member_id] = member
         self._save_data()
@@ -81,12 +81,12 @@ class LibraryService:
     def list_members(self) -> List[Member]:
         return list(self.members.values())
 
-    # --- Peminjaman & Pengembalian ---
+    # --- Borrowing & Returning ---
     def borrow_book(self, book_id: str, member_id: str) -> Loan:
         if book_id not in self.books:
-            raise ValueError(f"Buku dengan ID '{book_id}' tidak ditemukan.")
+            raise ValueError(f"Book with ID '{book_id}' not found.")
         if member_id not in self.members:
-            raise ValueError(f"Anggota dengan ID '{member_id}' tidak ditemukan.")
+            raise ValueError(f"Member with ID '{member_id}' not found.")
 
         book = self.books[book_id]
         book.borrow_one()
@@ -99,7 +99,7 @@ class LibraryService:
 
     def return_book(self, loan_id: str) -> Loan:
         if loan_id not in self.loans:
-            raise ValueError(f"Transaksi peminjaman '{loan_id}' tidak ditemukan.")
+            raise ValueError(f"Loan transaction '{loan_id}' not found.")
 
         loan = self.loans[loan_id]
         loan.mark_returned()

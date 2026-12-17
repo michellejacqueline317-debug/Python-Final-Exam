@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 @dataclass
 class Member:
-    """Representasi entitas Anggota perpustakaan."""
+    """Representation of a Library Member entity."""
 
     member_id: str
     name: str
@@ -11,11 +11,11 @@ class Member:
 
     def __post_init__(self) -> None:
         if not self.member_id.strip():
-            raise ValueError("ID anggota tidak boleh kosong.")
+            raise ValueError("Member ID cannot be empty.")
         if not self.name.strip():
-            raise ValueError("Nama anggota tidak boleh kosong.")
+            raise ValueError("Member name cannot be empty.")
         if "@" not in self.email or not self.email.strip():
-            raise ValueError("Format email anggota tidak valid.")
+            raise ValueError("Invalid member email format.")
 
     def to_dict(self) -> dict:
         return {

@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 @dataclass
 class Book:
-    """Representasi entitas Buku di perpustakaan."""
+    """Representation of a Book entity in the library."""
 
     book_id: str
     title: str
@@ -12,26 +12,26 @@ class Book:
 
     def __post_init__(self) -> None:
         if not self.book_id.strip():
-            raise ValueError("ID buku tidak boleh kosong.")
+            raise ValueError("Book ID cannot be empty.")
         if not self.title.strip():
-            raise ValueError("Judul buku tidak boleh kosong.")
+            raise ValueError("Book title cannot be empty.")
         if not self.author.strip():
-            raise ValueError("Nama penulis tidak boleh kosong.")
+            raise ValueError("Author name cannot be empty.")
         if self.stock < 0:
-            raise ValueError("Stok buku tidak boleh negatif.")
+            raise ValueError("Book stock cannot be negative.")
 
     def is_available(self) -> bool:
-        """Mengembalikan True jika stok buku tersedia untuk dipinjam."""
+        """Return True if book stock is available for borrowing."""
         return self.stock > 0
 
     def borrow_one(self) -> None:
-        """Mengurangi stok buku sebanyak 1 saat dipinjam."""
+        """Decrease book stock by 1 when borrowed."""
         if not self.is_available():
-            raise ValueError(f"Stok buku '{self.title}' sedang habis.")
+            raise ValueError(f"Book '{self.title}' is out of stock.")
         self.stock -= 1
 
     def return_one(self) -> None:
-        """Menambah stok buku sebanyak 1 saat dikembalikan."""
+        """Increase book stock by 1 when returned."""
         self.stock += 1
 
     def to_dict(self) -> dict:

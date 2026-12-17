@@ -3,7 +3,7 @@ from src.ui.menu import LibraryMenu
 
 
 def main() -> None:
-    """Entry point utama aplikasi."""
+    """Main application entry point."""
     service = LibraryService(data_dir="data")
     menu = LibraryMenu(service=service)
     menu.run()

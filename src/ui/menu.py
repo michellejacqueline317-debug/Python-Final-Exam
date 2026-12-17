@@ -120,4 +120,3 @@ class LibraryMenu:
                 f"[{l.loan_id}] Book: {l.book_id} | Member: {l.member_id} "
                 f"| Status: {l.status} | Borrowed: {l.borrowed_at}"
             )
-        
