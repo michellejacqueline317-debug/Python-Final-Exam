@@ -1,8 +1,8 @@
-# Sistem Manajemen Perpustakaan & Peminjaman Buku (Python OOP)
+# Library Management & Book Borrowing System (Python OOP)
 
-Aplikasi CLI berbasis Python dengan arsitektur profesional (*Separation of Concerns*): memisahkan `models/`, `services/`, `ui/`, dan `tests/`.
+A Python CLI application built with a professional architecture (*Separation of Concerns*), separating `models/`, `services/`, `ui/`, and `tests/`.
 
-## Struktur Proyek
+## Project Structure
 
 ```text
 ├── README.md
@@ -28,58 +28,55 @@ Aplikasi CLI berbasis Python dengan arsitektur profesional (*Separation of Conce
     └── test_library_service.py
 ```
 
-## Cara Menjalankan Aplikasi
+## How to Run the Application
 
-1. Pastikan Python 3.8+ sudah terpasang.
-2. Buka terminal (Git Bash / CMD / PowerShell) di folder proyek ini.
-3. Jalankan aplikasi:
+1. Make sure Python 3.8+ is installed.
+2. Open a terminal (Git Bash / CMD / PowerShell) in this project folder.
+3. Run the application:
    ```bash
    python main.py
    ```
-4. Jalankan unit test:
+4. Run unit tests:
    ```bash
    python -m unittest discover -s tests -v
    ```
 
 ---
 
-## Panduan Upload & Buka GitHub Lewat Terminal (Git Bash)
+## Git & GitHub Guide via Terminal (Git Bash)
 
-Maksud guru **"buka GitHub lewat terminal pakai Git Bash"** adalah mengelola kode proyek dari komputer ke GitHub menggunakan perintah `git` di aplikasi **Git Bash** (bukan upload manual lewat browser).
+### 1. Create a New Repository on GitHub
+1. Log in to [github.com](https://github.com).
+2. Click the **+** button in the top right → **New repository**.
+3. Enter a repository name (e.g., `Python-Final-Exam`), then click **Create repository**.
+4. Copy the repository URL (e.g., `https://github.com/username/Python-Final-Exam.git`).
 
-### 1. Buat Repository Baru di GitHub
-1. Login ke [github.com](https://github.com).
-2. Klik tombol **+** di kanan atas → **New repository**.
-3. Isi nama repository (misal: `aplikasi-perpustakaan-python`), lalu klik **Create repository**.
-4. Salin URL repository (contoh: `https://github.com/username/aplikasi-perpustakaan-python.git`).
-
-### 2. Upload Proyek dari Laptop ke GitHub via Git Bash
-1. Klik kanan di dalam folder proyek ini → pilih **Open Git Bash here**.
-2. Jalankan perintah berikut satu per satu:
+### 2. Upload the Project to GitHub via Git Bash
+1. Right-click inside this project folder → select **Open Git Bash here**.
+2. Run the following commands one by one:
    ```bash
-   # Inisialisasi git di folder proyek
+   # Initialize git in the project folder
    git init
 
-   # Tambahkan semua file ke staging
+   # Stage all files
    git add .
 
-   # Simpan perubahan (commit)
-   git commit -m "Initial commit: Aplikasi Manajemen Perpustakaan Python OOP"
+   # Commit changes
+   git commit -m "Initial commit: Library Management System (Python OOP)"
 
-   # Ubah nama branch utama menjadi main
+   # Rename main branch to main
    git branch -M main
 
-   # Hubungkan dengan repository GitHub kamu (ganti URL dengan URL repo kamu)
-   git remote add origin https://github.com/username/aplikasi-perpustakaan-python.git
+   # Connect to your GitHub repository (replace with your repo URL)
+   git remote add origin https://github.com/username/Python-Final-Exam.git
 
-   # Upload (push) ke GitHub
+   # Push to GitHub
    git push -u origin main
    ```
 
-### 3. Cara Mengunduh (Clone) Repository GitHub di Komputer Lain
-Jika guru atau kamu ingin membuka proyek dari GitHub lewat Git Bash di komputer lain:
+### 3. How to Clone the Repository on Another Computer
 ```bash
-git clone https://github.com/username/aplikasi-perpustakaan-python.git
-cd aplikasi-perpustakaan-python
+git clone https://github.com/username/Python-Final-Exam.git
+cd Python-Final-Exam
 python main.py
 ```

@@ -1,97 +1,73 @@
 # Product Requirements Document (PRD)
-## Aplikasi Manajemen Perpustakaan & Peminjaman Buku (Python OOP + Git/GitHub)
+## Library Management & Book Borrowing System (Python OOP + Git/GitHub)
 
 ---
 
-## 1. Latar Belakang & Tujuan
-User/siswa diminta oleh guru untuk membuat aplikasi menggunakan bahasa pemrograman (Python) dengan struktur proyek profesional (*Recommended Project Architecture*) serta mengelola dan membukanya melalui **GitHub menggunakan terminal Git Bash**. Guru menilai kode yang terlalu sederhana (hanya 1 file skrip biasa) kurang memenuhi standar, sehingga dibutuhkan aplikasi nyata yang menerapkan:
-1. **Pemrograman Berorientasi Objek (OOP)** dengan pemisahan tanggung jawab (*Separation of Concerns*).
-2. **Struktur Proyek Profesional**: memisahkan `models/`, `services/`, `ui/`, `tests/`, `main.py`, `README.md`, dan `requirements.txt`.
-3. **Unit Testing** untuk memastikan logika bisnis berjalan benar.
-4. **Version Control (Git & GitHub)** yang dioperasikan melalui **Git Bash**.
+## 1. Background & Objectives
+This project is a Python CLI application built with a professional project structure (*Recommended Project Architecture*) and managed through **GitHub using Git Bash**. Rather than a single-file script, the application demonstrates:
+1. **Object-Oriented Programming (OOP)** with clear *Separation of Concerns*.
+2. **Professional Project Structure**: separating `models/`, `services/`, `ui/`, `tests/`, `main.py`, `README.md`, and `requirements.txt`.
+3. **Unit Testing** to ensure business logic works reliably.
+4. **Version Control (Git & GitHub)** operated via **Git Bash**.
 
 ---
 
-## 2. Penjelasan: "Buka GitHub Lewat Terminal Pakai Git Bash"
-Maksud dari instruksi guru tersebut adalah:
-- **GitHub** adalah tempat menyimpan kode proyek secara online (cloud repository).
-- **Git Bash** adalah aplikasi terminal di Windows yang digunakan untuk menjalankan perintah `git` agar komputer kita bisa terhubung dengan GitHub.
-- Alih-alih meng-upload file secara manual lewat browser (drag & drop), programmer menggunakan Git Bash untuk:
-  1. `git init` / `git clone` (membuat atau mengunduh repositori dari GitHub ke laptop).
-  2. `git status` (melihat file apa saja yang berubah).
-  3. `git add .` (menyiapkan file untuk disimpan).
-  4. `git commit -m "pesan"` (menyimpan perubahan dengan catatan).
-  5. `git push -u origin main` (mengirim kode dari laptop ke GitHub).
+## 2. Application Concept
+**Application Name:** Library Management & Book Borrowing System (*Library Management System CLI*)  
+**Platform:** Console / Terminal (CLI) using Python 3.x  
+**Key Highlights:**
+- Clear domain entities (`Book`, `Member`, `Loan`), making `models/` and `services/` practical and well-structured.
+- Persistent local storage using JSON files in `data/` so data is preserved across sessions.
 
 ---
 
-## 3. Konsep Aplikasi yang Dipilih
-**Nama Aplikasi:** Sistem Manajemen Perpustakaan & Peminjaman Buku (*Library Management System CLI*)  
-**Platform:** Console / Terminal (CLI) menggunakan Python 3.x  
-**Alasan Pemilihan:**
-- Mudah dipahami oleh guru maupun siswa, namun memiliki kompleksitas yang cukup untuk menunjukkan arsitektur profesional.
-- Memiliki lebih dari satu entitas/domain (`Book`, `Member`, `Loan`), sehingga folder `models/` dan `services/` terasa nyata dan tidak dibuat-buat.
-- Mendukung penyimpanan data permanen (menggunakan file JSON lokal) sehingga data tidak hilang saat aplikasi ditutup.
-
----
-
-## 4. Arsitektur Proyek (Sesuai Standar Referensi)
-Struktur folder dan file dirancang mengikuti *Recommended Project Architecture*:
+## 3. Project Architecture
 
 ```text
 library_app/
-├── README.md                   # Penjelasan proyek, cara install, cara jalankan & panduan Git Bash
-├── requirements.txt            # Daftar dependensi Python (misal: pytest)
-├── main.py                     # Entry point utama untuk menjalankan aplikasi
-├── data/                       # Penyimpanan data JSON (otomatis dibuat saat runtime)
-├── src/                        # Source code utama
+├── README.md                   # Project overview, setup, and Git Bash guide
+├── requirements.txt            # Python dependencies (e.g., pytest)
+├── main.py                     # Main entry point to run the application
+├── data/                       # JSON data storage (auto-created at runtime)
+├── src/                        # Main source code
 │   ├── __init__.py
-│   ├── models/                 # Domain classes (representasi objek data)
+│   ├── models/                 # Domain classes (data representations)
 │   │   ├── __init__.py
-│   │   ├── book.py             # Class Book (id, title, author, stock)
-│   │   ├── member.py           # Class Member (id, name, email)
-│   │   └── loan.py             # Class Loan (id, book_id, member_id, status, tanggal)
-│   ├── services/               # Business logic & koordinasi data
+│   │   ├── book.py             # Book class (id, title, author, stock)
+│   │   ├── member.py           # Member class (id, name, email)
+│   │   └── loan.py             # Loan class (id, book_id, member_id, status, date)
+│   ├── services/               # Business logic & data coordination
 │   │   ├── __init__.py
-│   │   └── library_service.py  # Logika tambah/cari/pinjam/kembalikan buku & simpan JSON
-│   └── ui/                     # User interface (console menu & input/output)
+│   │   └── library_service.py  # Add/search/borrow/return logic & JSON persistence
+│   └── ui/                     # User interface (console menu & I/O)
 │       ├── __init__.py
-│       └── menu.py             # Tampilan menu interaktif CLI
+│       └── menu.py             # Interactive CLI menu
 └── tests/                      # Comprehensive unit tests
     ├── __init__.py
-    ├── test_book.py            # Unit test untuk model Book
-    ├── test_member.py          # Unit test untuk model Member
-    └── test_library_service.py # Unit test untuk logika peminjaman & pengembalian
+    ├── test_book.py            # Unit tests for Book model
+    ├── test_member.py          # Unit tests for Member model
+    └── test_library_service.py # Unit tests for borrow & return logic
 ```
 
-**Prinsip Utama:** *Separation of Concerns* — Logika bisnis (`services/`) dan struktur data (`models/`) dipisahkan sepenuhnya dari tampilan terminal (`ui/`).
+**Core Principle:** *Separation of Concerns* — Business logic (`services/`) and data models (`models/`) are completely separated from the terminal interface (`ui/`).
 
 ---
 
-## 5. Fitur Utama (Functional Requirements)
+## 4. Functional Requirements
 
-| ID | Fitur | Deskripsi |
+| ID | Feature | Description |
 |---|---|---|
-| **FR-01** | Manajemen Buku | Tambah buku baru, lihat daftar semua buku, cari buku berdasarkan judul/penulis, dan cek ketersediaan stok. |
-| **FR-02** | Manajemen Anggota | Daftarkan anggota baru perpustakaan dan lihat daftar anggota terdaftar. |
-| **FR-03** | Peminjaman Buku | Anggota meminjam buku; sistem memvalidasi stok buku (`stock > 0`), mengurangi stok, dan mencatat transaksi peminjaman. |
-| **FR-04** | Pengembalian Buku | Anggota mengembalikan buku; sistem mengubah status pinjaman menjadi `returned` dan menambah kembali stok buku. |
-| **FR-05** | Riwayat Peminjaman | Menampilkan daftar peminjaman yang sedang aktif maupun yang sudah dikembalikan. |
-| **FR-06** | Persistensi Data | Data buku, anggota, dan peminjaman otomatis disimpan dan dimuat dari file JSON di folder `data/`. |
+| **FR-01** | Book Management | Add new books, view all books, search books by title/author, and check stock availability. |
+| **FR-02** | Member Management | Register new library members and view all registered members. |
+| **FR-03** | Book Borrowing | Members borrow books; the system validates stock (`stock > 0`), decreases stock, and records the loan transaction. |
+| **FR-04** | Book Returning | Members return books; the system updates loan status to `returned` and increases book stock. |
+| **FR-05** | Loan History | Display active and returned loan transactions. |
+| **FR-06** | Data Persistence | Books, members, and loans are automatically saved and loaded from JSON files in `data/`. |
 
 ---
 
-## 6. Non-Functional Requirements
-1. **Clean Code & OOP:** Menggunakan *class*, *method*, *type hints*, dan *docstring* yang rapi.
-2. **Error Handling:** Input angka/menu yang salah dari pengguna tidak boleh membuat aplikasi *crash*.
-3. **Automated Testing:** Semua fitur inti harus memiliki *unit test* di folder `tests/` dan lulus 100% saat dijalankan dengan `pytest` atau `python -m unittest`.
-4. **GitHub Ready:** Dilengkapi `.gitignore` (mengabaikan `__pycache__/`, `.venv/`, dan file sementara) serta `README.md` yang berisi panduan lengkap menjalankan aplikasi dan perintah Git Bash.
-
----
-
-## 7. Rencana Implementasi & Verifikasi
-1. **Fase 1 (Setup):** Membuat struktur folder sesuai arsitektur, `requirements.txt`, dan `.gitignore`.
-2. **Fase 2 (Models):** Implementasi `Book`, `Member`, dan `Loan` di `src/models/`.
-3. **Fase 3 (Services):** Implementasi `LibraryService` di `src/services/` lengkap dengan penyimpanan JSON.
-4. **Fase 4 (UI & Entry Point):** Implementasi menu CLI di `src/ui/menu.py` dan `main.py`.
-5. **Fase 5 (Testing & Docs):** Menulis unit test di `tests/`, menjalankan test hingga semua lulus, serta melengkapi `README.md` (termasuk panduan Git Bash untuk siswa).
+## 5. Non-Functional Requirements
+1. **Clean Code & OOP:** Uses classes, methods, type hints, and clear docstrings.
+2. **Error Handling:** Invalid menu or numeric inputs must not crash the application.
+3. **Automated Testing:** Core features have unit tests in `tests/` and pass 100% with `pytest` or `python -m unittest`.
+4. **GitHub Ready:** Includes `.gitignore` (ignoring `__pycache__/`, `.venv/`, temporary files) and `README.md`.
