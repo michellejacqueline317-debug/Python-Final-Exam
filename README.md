@@ -1,85 +1,78 @@
-# Sistem Manajemen Perpustakaan & Peminjaman Buku (Python OOP)
+##Library & Book Borrowing Management System (Python OOP)
 
-Aplikasi CLI berbasis Python dengan arsitektur profesional (*Separation of Concerns*): memisahkan `models/`, `services/`, `ui/`, dan `tests/`.
+A Python-based CLI application with a professional architecture (Separation of Concerns): separating models/, services/, ui/, and tests/.
 
-## Struktur Proyek
+Project Structure
 
-```text
 ├── README.md
 ├── requirements.txt
 ├── main.py
 ├── src/
-│   ├── __init__.py
+│   ├── **init**.py
 │   ├── models/
-│   │   ├── __init__.py
+│   │   ├── **init**.py
 │   │   ├── book.py
 │   │   ├── member.py
 │   │   └── loan.py
 │   ├── services/
-│   │   ├── __init__.py
+│   │   ├── **init**.py
 │   │   └── library_service.py
 │   └── ui/
-│       ├── __init__.py
+│       ├── **init**.py
 │       └── menu.py
 └── tests/
-    ├── __init__.py
-    ├── test_book.py
-    ├── test_member.py
-    └── test_library_service.py
-```
+├── **init**.py
+├── test_book.py
+├── test_member.py
+└── test_library_service.py
 
-## Cara Menjalankan Aplikasi
+How to Run the Application
 
-1. Pastikan Python 3.8+ sudah terpasang.
-2. Buka terminal (Git Bash / CMD / PowerShell) di folder proyek ini.
-3. Jalankan aplikasi:
-   ```bash
-   python main.py
-   ```
-4. Jalankan unit test:
-   ```bash
-   python -m unittest discover -s tests -v
-   ```
+1. Make sure Python 3.8+ is installed.
+2. Open a terminal (Git Bash / CMD / PowerShell) in this project folder.
+3. Run the application:
+python main.py
+4. Run unit tests:
+python -m unittest discover -s tests -v
 
----
+Guide to Uploading & Opening GitHub via Terminal (Git Bash)
 
-## Panduan Upload & Buka GitHub Lewat Terminal (Git Bash)
+What the teacher means by "open GitHub via terminal using Git Bash" is managing project code from your computer to GitHub using git commands in the Git Bash app (not uploading manually through a browser).
 
-Maksud guru **"buka GitHub lewat terminal pakai Git Bash"** adalah mengelola kode proyek dari komputer ke GitHub menggunakan perintah `git` di aplikasi **Git Bash** (bukan upload manual lewat browser).
+1. Create a New Repository on GitHub
+2. Log in to github.com.
+3. Click the + button in the top-right corner → New repository.
+4. Enter a repository name (e.g., aplikasi-perpustakaan-python), then click Create repository.
+5. Copy the repository URL (example: [https://github.com/username/aplikasi-perpustakaan-python.git](https://github.com/username/aplikasi-perpustakaan-python.git)).
+6. Upload the Project from Your Laptop to GitHub via Git Bash
+7. Right-click inside this project folder → select Open Git Bash here.
+8. Run the following commands one by one:
+# Initialize git in the project folder
 
-### 1. Buat Repository Baru di GitHub
-1. Login ke [github.com](https://github.com).
-2. Klik tombol **+** di kanan atas → **New repository**.
-3. Isi nama repository (misal: `aplikasi-perpustakaan-python`), lalu klik **Create repository**.
-4. Salin URL repository (contoh: `https://github.com/username/aplikasi-perpustakaan-python.git`).
 
-### 2. Upload Proyek dari Laptop ke GitHub via Git Bash
-1. Klik kanan di dalam folder proyek ini → pilih **Open Git Bash here**.
-2. Jalankan perintah berikut satu per satu:
-   ```bash
-   # Inisialisasi git di folder proyek
-   git init
+git init
+# Add all files to staging
 
-   # Tambahkan semua file ke staging
-   git add .
 
-   # Simpan perubahan (commit)
-   git commit -m "Initial commit: Aplikasi Manajemen Perpustakaan Python OOP"
+git add .
+# Save changes (commit)
 
-   # Ubah nama branch utama menjadi main
-   git branch -M main
 
-   # Hubungkan dengan repository GitHub kamu (ganti URL dengan URL repo kamu)
-   git remote add origin https://github.com/username/aplikasi-perpustakaan-python.git
+git commit -m "Initial commit: Python OOP Library Management System"
+# Rename the default branch to main
 
-   # Upload (push) ke GitHub
-   git push -u origin main
-   ```
 
-### 3. Cara Mengunduh (Clone) Repository GitHub di Komputer Lain
-Jika guru atau kamu ingin membuka proyek dari GitHub lewat Git Bash di komputer lain:
-```bash
-git clone https://github.com/username/aplikasi-perpustakaan-python.git
+git branch -M main
+# Connect to your GitHub repository (replace the URL with your repo URL)
+
+
+git remote add origin [https://github.com/username/aplikasi-perpustakaan-python.git](https://github.com/username/aplikasi-perpustakaan-python.git)
+# Upload (push) to GitHub
+
+
+git push -u origin main
+9. How to Download (Clone) a GitHub Repository on Another Computer
+If your teacher or you want to open the project from GitHub via Git Bash on another computer:
+git clone [https://github.com/username/aplikasi-perpustakaan-python.git](https://github.com/username/aplikasi-perpustakaan-python.git)
 cd aplikasi-perpustakaan-python
 python main.py
-```
